@@ -1,0 +1,186 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* نظام التصميم المتكامل لموقع قصف الجبهات */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    /* الألوان الأساسية */
+    --background: 12 25% 4%;
+    --foreground: 30 8% 94%;
+
+    /* الكروت والعناصر */
+    --card: 18 20% 8%;
+    --card-foreground: 30 8% 94%;
+
+    --popover: 18 20% 8%;
+    --popover-foreground: 30 8% 94%;
+
+    /* الألوان الأساسية للتطبيق */
+    --primary: 22 100% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 100% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* ألوان الدعم */
+    --muted: 20 15% 15%;
+    --muted-foreground: 30 8% 60%;
+
+    --accent: 18 100% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* ألوان التدمير والخطر */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* الحدود والإدخالات */
+    --border: 25 20% 20%;
+    --input: 25 20% 15%;
+    --ring: 22 100% 52%;
+
+    --radius: 0.75rem;
+
+    /* ألوان مخصصة للتطبيق */
+    --hero: 22 100% 52%;
+    --hero-foreground: 0 0% 100%;
+    
+    --attack: 0 85% 60%;
+    --attack-foreground: 0 0% 100%;
+    
+    --golden: 45 100% 60%;
+    --golden-foreground: 0 0% 100%;
+    
+    --warm: 30 100% 55%;
+    --warm-foreground: 0 0% 100%;
+
+    /* تدرجات مخصصة */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 50%, hsl(var(--accent)) 100%);
+    --gradient-attack: linear-gradient(135deg, hsl(var(--destructive)) 0%, hsl(var(--attack)) 100%);
+    --gradient-golden: linear-gradient(135deg, hsl(var(--golden)) 0%, hsl(var(--warm)) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(25 20% 12%) 100%);
+  }
+
+  /* إعدادات قاعدية */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-arabic;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    direction: rtl;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* فئات الخطوط */
+@layer utilities {
+  .font-arabic {
+    font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  .font-display {
+    font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+  }
+
+  /* تدرجات مخصصة */
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-gradient-attack {
+    background: var(--gradient-attack);
+  }
+  
+  .bg-gradient-golden {
+    background: var(--gradient-golden);
+  }
+  
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* تأثيرات النصوص */
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-attack {
+    background: var(--gradient-attack);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ظلال مخصصة */
+  .shadow-hero {
+    box-shadow: 0 10px 40px -10px hsl(var(--primary) / 0.3);
+  }
+  
+  .shadow-attack {
+    box-shadow: 0 10px 40px -10px hsl(var(--attack) / 0.3);
+  }
+  
+  .shadow-golden {
+    box-shadow: 0 10px 40px -10px hsl(var(--golden) / 0.3);
+  }
+
+  /* انيميشن مخصص */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+/* تعريف الانيميشن */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+  to {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.8), 0 0 60px hsl(var(--primary) / 0.3);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* تحسينات الاستجابة للعربية */
+@layer components {
+  .rtl-grid {
+    direction: rtl;
+  }
+  
+  .ltr-content {
+    direction: ltr;
+  }
+  
+  .mixed-content {
+    direction: rtl;
+    unicode-bidi: embed;
+  }
+}
